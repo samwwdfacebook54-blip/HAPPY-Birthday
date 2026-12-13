@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Princess ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:'Segoe UI',sans-serif;
+ background:linear-gradient(135deg,#ffe4ef,#fff7fb,#ffd6e7);
+ color:#a52c65;text-align:center;overflow-x:hidden
+}
+.page{
+ display:none;min-height:100vh;padding:40px 18px;
+ align-items:center;justify-content:center;
+ flex-direction:column;animation:appear .7s ease
+}
+.page.active{display:flex}
+h1{font-size:clamp(30px,7vw,48px)}
+p{font-size:18px;line-height:1.8;max-width:650px}
+button{
+ border:0;border-radius:30px;padding:14px 27px;
+ background:#f36b9d;color:white;font-size:17px;
+ cursor:pointer;margin:12px;
+ box-shadow:0 5px 15px #e98bb4
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.envelope,.cake{font-size:100px;animation:bounce 1.8s infinite}
+.letter{
+ background:#fff9fc;padding:25px;border-radius:25px;
+ max-width:650px;box-shadow:0 8px 30px #e9a6c2
+}
+.option{
+ display:block;width:min(90%,400px);margin:12px auto;
+ background:#fff;color:#bd477d;
+ border:2px solid #f5a6c7
+}
+.option:disabled{opacity:1}
+.cat{font-size:85px;animation:bounce 2.5s infinite}
+.ring{font-size:120px;animation:glow 2s infinite alternate}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes glow{
+ from{filter:drop-shadow(0 0 5px pink)}
+ to{filter:drop-shadow(0 0 25px #ff1680)}
+}
+.heart{
+ position:fixed;bottom:-40px;pointer-events:none;
+ animation:float 8s linear forwards
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(30deg);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<section class="page active" id="welcome">
+ <div class="envelope">💌</div>
+ <h1>For My Princess 👑</h1>
+ <p>Meri Jaan ❤️, aaj ka din bohat khaas hai, kyun ke aaj aapka din hai!</p>
+ <button onclick="showPage('cake')">Surprise Shuru Karein ✨</button>
+ <div>🌸 💗 🌷</div>
+</section>
+
+<section class="page" id="cake">
+ <h1>Happy Birthday Meri Jaan! 🎂</h1>
+ <div class="cake">🎂</div>
+ <div id="candles" style="font-size:35px">🕯️ 🕯️ 🕯️</div>
+ <p>Meri pari, candles bujhao! 🥰</p>
+ <button onclick="blow()">Candles Bujhao 💨</button>
+ <p id="blown"></p>
+ <button id="cut" style="display:none" onclick="showPage('letter')">Cake Cut Karo 🎂</button>
+</section>
+
+<section class="page" id="letter">
+ <h1>Meri Jaan Ke Naam 💌</h1>
+ <div class="letter">
+  <p>
+   Happy Birthday meri pari si jaan! 🥹💗
+   Yaar, dekho aaj ka din bohat zyada khaas hai.
+   Meri bachaaa, aaj nahi rona. Please na ro na!
+   Aap meri jaan ho, meri cute si pari ho.
+   Aap rote hue achi nahi lagti.
+   Meri good girl, please muskurao! ❤️
+  </p>
+  <p>
+   Meri taraf se Happy Birthday meri jaan!
+   Main tumse bohat zyada pyaar karta hoon.
+   I love you sooooooooooooo much!
+   Meri princess, meri cute si wifey,
+   meri jaan, tum meri duniya ho! 💗
+  </p>
+  <h2>I Love You Meri Jaan! ❤️</h2>
+ </div>
+ <button onclick="showPage('quiz')">Agla Surprise 💕</button>
+</section>
+
+<section class="page" id="quiz">
+ <div class="cat">🐱💙</div>
+ <h1>Choti Si Love Quiz 💖</h1>
+ <p id="question"></p>
+ <div id="answers"></div>
+ <p id="feedback"></p>
+ <button id="nextQuestion" style="display:none" onclick="nextQuiz()">Agla Sawal 💗</button>
+ <div>🌸 🌷 💗 🌺</div>
+</section>
+
+<section class="page" id="animation">
+ <h1>Meri Pari Ke Liye 🌸</h1>
+ <div style="font-size:75px">🌷 💗 🌸 🌺</div>
+ <p>Aap meri zindagi ki sab se pyari khushi ho.</p>
+ <p>Hamesha muskurati rehna, meri jaan! 🥰</p>
+ <button onclick="showPage('ring')">Aakhri Surprise Dekho 💍</button>
+</section>
+
+<section class="page" id="ring">
+ <div class="ring">💍</div>
+ <h1>Meri Princess ❤️</h1>
+ <p>Meri Jaan, tum meri duniya ho. ❤️</p>
+ <p>Main tumse lafzon se bhi zyada mohabbat karta hoon. 💗</p>
+ <h2>I Love You Sooooo Much! 😘</h2>
+ <button onclick="restart()">Surprises Dobara Dekho 💗</button>
+</section>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function blow(){
+ document.getElementById('candles').innerHTML='✨ 💨 ✨';
+ document.getElementById('blown').innerText='Yayyy! Meri jaan ne candles bujha di! 🥳';
+ document.getElementById('cut').style.display='inline-block';
+}
+
+const questions=[
+ {
+  q:'Meri Jaan, kya aap jaanti hain ke aap mere liye kitni khaas hain? ❤️',
+  a:['Bohat zyada khaas! 🥰','Thori si khaas'],
+  correct:0
+ },
+ {
+  q:'Meri jaan ko hamesha kya karna chahiye?',
+  a:['Muskurana 🥰','Rona 😢'],correct:0
+ },
+ {
+  q:'Meri princess mere liye kya hai?',
+  a:['Meri poori duniya 💗','Bas ek dost'],correct:0
+ },
+ {
+  q:'Meri jaan ko kitna pyaar milta hai?',
+  a:['Bohat bohat zyada 💕','Thora sa'],correct:0
+ },
+ {
+  q:'Meri taraf se aapko kya milna chahiye?',
+  a:['Dher sara pyaar aur khushiyan ❤️','Kuch bhi nahi'],
+  correct:0
+ },
+ {
+  q:'Meri pyari si jaan hamesha kaisi rahe?',
+  a:['Khush aur muskurati hui 🌸','Udaas'],correct:0
+ }
+];
+
+let qi=0;
+function loadQuiz(){
+ const answers=document.getElementById('answers');
+ document.getElementById('question').innerText=questions[qi].q;
+ document.getElementById('feedback').innerText='';
+ document.getElementById('nextQuestion').style.display='none';
+ answers.innerHTML='';
+ questions[qi].a.forEach((answer,i)=>{
+  const b=document.createElement('button');
+  b.className='option';
+  b.innerText=answer;
+  b.onclick=()=>{
+   if(answers.dataset.answered==='yes')return;
+   answers.dataset.answered='yes';
+   document.getElementById('feedback').innerText=
+    i===questions[qi].correct
+    ?'Bilkul sahi meri pyari si jaan! 😘'
+    :'Hehe, dobara socho meri jaan! 💗';
+   answers.querySelectorAll('button').forEach(x=>x.disabled=true);
+   document.getElementById('nextQuestion').style.display='inline-block';
+  };
+  answers.appendChild(b);
+ });
+ answers.dataset.answered='no';
+}
+function nextQuiz(){
+ qi++;
+ if(qi<questions.length)loadQuiz();
+ else showPage('animation');
+}
+
+function restart(){
+ qi=0;
+ document.getElementById('candles').innerHTML='🕯️ 🕯️ 🕯️';
+ document.getElementById('blown').innerText='';
+ document.getElementById('cut').style.display='none';
+ loadQuiz();
+ showPage('welcome');
+}
+loadQuiz();
+
+// Halkay floating hearts aur flowers
+function makeHeart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML=['💗','💕','❤️','🌸','🌷','🌺'][Math.floor(Math.random()*6)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(18+Math.random()*18)+'px';
+ h.style.animationDuration=(7+Math.random()*3)+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+}
+setInterval(makeHeart,900);
+</script>
+</body>
+</html>
